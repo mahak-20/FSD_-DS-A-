@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <div id="card-container" style="border: 2px solid black; text-align: center; width: 300px; margin: 0 auto; padding: 20px;">
+        <h2>Product Prices</h2>
+        <h4>Tea : 450</h4>
+        <h4>Coffee : 600</h4>
+        <h4>Sugar : 300</h4>
+        <h4>Pulses : 100</h4>
+    </div>
+    <script>
+        const products = {
+            Tea: 450,
+            Coffee: 600,
+            Sugar: 300,
+            Pulses: 100
+        };
+        const itemName = prompt("Enter a product name: ");
+        const capacity = parseInt(prompt("Enter your capacity: "));
+
+        let totalAmount = 0;
+        if (products.hasOwnProperty(itemName)) {
+            totalAmount = products[itemName] * capacity;
+        }
+        document.write("Your total amount is: " + totalAmount + "<br>");
+        
+    </script>
+</body>
+</html>
