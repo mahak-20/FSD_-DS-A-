@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Booking System</title>
+</head>
+
+<body>
+
+<div style="border:2px solid pink; background-color:antiquewhite; height:auto; width:400px; padding:20px">
+
+    <center>
+        <h1 style="color:black;">Bus Booking System</h1>
+    </center>
+
+    <h3>User Information</h3>
+
+    <p>User Name: <input type="text" id="username"></p>
+
+    <p>User Age: <input type="text" id="age"></p>
+
+    <p>Aadhar No: <input type="text" id="aadhar"></p>
+
+    <p>
+        Select your city:
+        <select name="city" id="city">
+            <option value="delhi">Delhi</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="bangalore">Bangalore</option>
+            <option value="hyderabad">Hyderabad</option>
+            <option value="kolkata">Kolkata</option>
+        </select>
+    </p>
+
+    <p>
+        Select your travelling date:
+        <input type="date" id="travelling_date">
+    </p>
+
+    <p>
+        Select your bus type:
+        <select id="bus_type">
+            <option value="2000">AC Bus - ₹2000</option>
+            <option value="1000">Non AC Bus - ₹1000</option>
+        </select>
+    </p>
+
+    <p>
+        <p>
+  Select your seats:
+  <select name="seat" id="seat" multiple>
+    <option value="A1">A1</option>
+    <option value="A2">A2</option>
+    <option value="A3">A3</option>
+    <option value="A4">A4</option>
+    <option value="A5">A5</option>
+
+    <option value="B1">B1</option>
+    <option value="B2">B2</option>
+    <option value="B3">B3</option>
+    <option value="B4">B4</option>
+    <option value="B5">B5</option>
+
+    <option value="C1">C1</option>
+    <option value="C2">C2</option>
+    <option value="C3">C3</option>
+    <option value="C4">C4</option>
+    <option value="C5">C5</option>
+  </select>
+</p>
+    </p>
+
+    <p>
+        <button type="button" onclick="saveBooking()">Save</button>
+    </p>
+
+    <div id="result"></div>
+
+</div>
+
+
+<script>
+
+function saveBooking() {
+
+    
+    let name = document.getElementById("username").value;
+    let age = document.getElementById("age").value;
+    let aadhar = document.getElementById("aadhar").value;
+    let city = document.getElementById("city").value;
+    let date = document.getElementById("travelling_date").value;
+
+    
+    let busPrice = Number(document.getElementById("bus_type").value);
+
+    
+    let seatBox = document.getElementById("seat");
+
+    let selectedSeats = [];
+
+    for (let i = 0; i < seatBox.options.length; i++) {
+
+        if (seatBox.options[i].selected) {
+            selectedSeats.push(seatBox.options[i].value);
+        }
+
+    }
+
+    
+    if (selectedSeats.length == 0) {
+        alert("Please select at least one seat");
+        return;
+    }
+
+    
+    if (selectedSeats.length > 5) {
+        alert("You can select maximum 5 seats");
+        return;
+    }
+
+    
+    let totalAmount = busPrice * selectedSeats.length;
+
+    
+    document.getElementById("result").innerHTML =
+
+        "<h3>Booking Details</h3>" +
+
+        "Name: " + name + "<br>" +
+        "Age: " + age + "<br>" +
+        "Aadhar No: " + aadhar + "<br>" +
+        "City: " + city + "<br>" +
+        "Travelling Date: " + date + "<br>" +
+        "Bus Price: ₹" + busPrice + "<br>" +
+        "Selected Seats: " + selectedSeats.join(", ") + "<br>" +
+        "<h3>Total Amount: ₹" + totalAmount + "</h3>";
+
+}
+
+</script>
+<script>
+
+let seatBox = document.getElementById("seat");
+
+seatBox.addEventListener("change", function() {
+
+    let selectedSeats = [];
+
+    for (let i = 0; i < seatBox.options.length; i++) {
+
+        if (seatBox.options[i].selected) {
+            selectedSeats.push(seatBox.options[i].value);
+        }
+
+    }
+
+    if (selectedSeats.length > 5) {
+
+        alert("You can select maximum 5 seats");
+
+        event.target.options[event.target.selectedIndex].selected = false;
+
+    }
+
+});
+
+</script>
+</body>
+</html>
